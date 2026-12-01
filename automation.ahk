@@ -156,7 +156,12 @@ NotCtrlDelWnd() {
       || WinActive("ahk_class CabinetWClass ahk_exe explorer.exe")
 }
 
-CapsLock & ,::Send("{Del}")
+CapsLock & ,::{
+  if GetKeyState("control")
+    Send("^{Del}")
+  else
+    Send("{Del}")
+}
 CapsLock & .::Send((NotCtrlDelWnd()) ? "^+{Right}{Del}" : "^{Del}")
 CapsLock & m::Send("{BS}")
 CapsLock & n::Send((NotCtrlDelWnd()) ? "^+{Left}{BS}" : "^{BS}")
