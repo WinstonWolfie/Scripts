@@ -4,8 +4,19 @@
 SetCapsLockState("AlwaysOff")
 
 #HotIf (GetKeyState("LWin", "P") || GetKeyState("RWin", "P"))
-CapsLock & j::WinMinimize("A")
-CapsLock & k::WinMaximize("A")
+CapsLock & j::
+CapsLock & k::
+{
+  if (A_ThisHotkey == "CapsLock & j")
+    WinMinimize("A")
+  else if (A_ThisHotkey == "CapsLock & k")
+    WinMaximize("A")
+  ; Release windows key invokes start menu
+  KeyWait "LWin"
+  KeyWait "RWin"
+  Sleep 100
+  Send("{LWin}")
+}
 
 #HotIf
 CapsLock & `::{
