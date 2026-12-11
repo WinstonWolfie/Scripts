@@ -3,6 +3,7 @@
 #Include capslock.ahk
 #Include anki.ahk
 
+#HotIf
 #f::{
   path15 := "C:\Program Files\Everything 1.5a\Everything.exe"
   path := "C:\Program Files\Everything\Everything.exe"

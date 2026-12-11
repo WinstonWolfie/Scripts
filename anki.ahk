@@ -22,5 +22,7 @@ $^v::{
     Send "^v"
     Sleep 100
     A_Clipboard := clipSaved
+  } else {
+    Send "^v"
   }
 }
